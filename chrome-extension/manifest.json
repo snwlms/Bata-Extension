@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Bata Invoice Harvester",
+  "description": "Automated invoice procurement and surveillance for Bata Franchise POS.",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://fposindia.bata.com/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://fposindia.bata.com/FPOS/onWayGoods.htm*",
+        "https://fposindia.bata.com/FPOS/receivedNote.htm*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

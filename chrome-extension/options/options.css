@@ -1,0 +1,13 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 12px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+button {
+    margin-top: 8px;
+}
